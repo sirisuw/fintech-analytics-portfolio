@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Three interactive fintech case studies with reproducible models, SQL, and a local payments API.">
+  <title>Fintech Analytics Portfolio</title>
+  <style>/* STYLES */</style>
+</head>
+<body>
+  <a class="skip" href="#report">Skip to report</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <span class="brand"><span class="brand-mark" aria-hidden="true"></span>Fintech analytics</span>
+      <nav id="projects" aria-label="Portfolio projects"></nav>
+    </div>
+  </header>
+  <main id="report" tabindex="-1">
+    <header class="intro">
+      <div class="shell intro-inner">
+        <div>
+          <p id="project-kicker" class="eyebrow"></p>
+          <h1 id="title"></h1>
+          <p id="description" class="lede"></p>
+        </div>
+        <div class="decision">
+          <span class="eyebrow">Decision</span>
+          <p id="question"></p>
+        </div>
+      </div>
+    </header>
+    <div class="shell content">
+      <section class="scenario" aria-labelledby="headline">
+        <div class="scenario-copy">
+          <h2 id="headline"></h2>
+          <p id="summary"></p>
+        </div>
+        <label class="control" for="scenario">
+          <span id="control-label"></span>
+          <select id="scenario"></select>
+        </label>
+      </section>
+      <p id="status" class="visually-hidden" role="status"></p>
+      <section aria-label="Key metrics"><dl id="metrics" class="metrics"></dl></section>
+      <section class="panel chart" aria-labelledby="chart-title">
+        <div class="panel-heading">
+          <div><h2 id="chart-title"></h2><p id="chart-caption"></p></div>
+          <span id="chart-axis" class="chart-axis"></span>
+        </div>
+        <ol id="bars" class="bars"></ol>
+      </section>
+      <section class="panel detail" aria-labelledby="table-title">
+        <div class="panel-heading">
+          <h2 id="table-title"></h2>
+          <p class="scroll-hint">Scroll the table to see all columns.</p>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="table-title">
+          <table><thead id="table-head"></thead><tbody id="table-body"></tbody></table>
+        </div>
+      </section>
+      <section class="method" aria-labelledby="method-title">
+        <div>
+          <h2 id="method-title">How it was built</h2>
+          <a id="source-link" href="#">Project documentation</a>
+        </div>
+        <dl id="methods"></dl>
+      </section>
+      <footer class="footer">
+        <span>Portfolio case studies by Siri Suwannatee</span>
+        <span>Synthetic data. Educational use.</span>
+      </footer>
+    </div>
+  </main>
+  <noscript><p>Enable JavaScript to explore the case studies.</p></noscript>
+  <script id="reports" type="application/json"><!-- REPORTS --></script>
+  <script>/* APPLICATION */</script>
+</body>
+</html>
