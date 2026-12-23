@@ -19,6 +19,8 @@ python -m unittest -v
 
 The build creates report.json from an in-memory SQLite database. It checks the two journal lines for each capture, compares every reconciled reference and amount against the original fixture lists, and verifies the signed difference. The tests cover HTTP replay, conflicting keys, rollback, balance, and cutoff behavior.
 
+See [the reconciliation experiment log](experiments.md) for the benchmark commands, results, and a reusable Codex goal.
+
 ## Run the local API
 
 ~~~powershell
