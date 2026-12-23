@@ -74,6 +74,19 @@ class LedgerTests(unittest.TestCase):
         counts = report()["views"][0]["chart"]["rows"]
         self.assertEqual([row["value"] for row in counts], [206, 13, 8, 5])
 
+    def test_reconciliation_keeps_settlement_before_matching_capture(self):
+        capture(self.db, payload(), "later-capture")
+        self.db.execute(
+            "INSERT INTO bank_settlements VALUES (?, ?, ?)",
+            ("TEST-100", "2026-01-19", 4275),
+        )
+        early, = reconcile(self.db, "2026-01-19")
+        self.assertEqual((early["status"], early["ledger_cents"], early["gap_cents"]),
+                         ("missing_ledger", None, 4275))
+        matched, = reconcile(self.db, "2026-01-20")
+        self.assertEqual((matched["status"], matched["ledger_cents"], matched["gap_cents"]),
+                         ("matched", 4275, 0))
+
 
 class ApiTests(unittest.TestCase):
     def test_parallel_replay_and_http_endpoints(self):
